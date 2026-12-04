@@ -25,11 +25,15 @@
       <a-light type="directional" position="1 2 1" intensity="0.7"></a-light>
 
       <a-marker preset="hiro">
+        <!-- 
+          - scale="0.14 0.14 0.11": Reduce ligeramente un eje para compensar el alargamiento vertical y dar mejor proporción.
+          - rotation="-90 15 0": Pequeño giro para apreciar mejor el cuerpo y el asa.
+        -->
         <a-entity 
           gltf-model="url(./TAZA.glb)" 
           position="0 0.1 0" 
-          scale="0.15 0.15 0.15" 
-          rotation="-90 0 0">
+          scale="0.14 0.14 0.11" 
+          rotation="-90 15 0">
         </a-entity>
       </a-marker>
 
