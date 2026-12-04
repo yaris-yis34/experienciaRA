@@ -6,14 +6,30 @@
     <title>RA - Taza 3D</title>
     <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
     <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+    <style>
+      /* Evita que el video de la cámara se estire o haga zoom excesivo */
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      video {
+        object-fit: cover !important;
+      }
+    </style>
   </head>
 
-  <body style="margin: 0; overflow: hidden;">
+  <body>
+    <!-- 
+      Pedimos resolución HD y displayWidth/Height adaptados para quitar el recorte/zoom en móvil
+    -->
     <a-scene 
       embedded 
       vr-mode-ui="enabled: false"
-      renderer="antialias: true; alpha: true;"
-      arjs="sourceType: webcam; debugUIEnabled: false; detectionMode: mono_and_matrix; matrixCodeType: 3x3;">
+      renderer="antialias: true; alpha: true; precision: high;"
+      arjs="sourceType: webcam; debugUIEnabled: false; sourceWidth: 1280; sourceHeight: 960; displayWidth: 1280; displayHeight: 960;">
       
       <a-light type="ambient" color="#ffffff" intensity="0.9"></a-light>
       <a-light type="directional" position="1 2 1" intensity="0.7"></a-light>
@@ -25,11 +41,6 @@
         smoothTolerance="0.01" 
         smoothThreshold="5">
         
-        <!-- 
-          - scale="0.075 0.075 0.075": Taza más grande (si la quieres aún más grande, sube a 0.1 o 0.12).
-          - rotation="-90 0 0": Mantiene la vista lateral con el asa a la derecha.
-          - position="0 0.2 0": Centrada sobre el marcador.
-        -->
         <a-entity 
           gltf-model="url(TAZA.glb)" 
           position="0 0.2 0" 
