@@ -15,7 +15,6 @@
         overflow: hidden !important;
       }
 
-      /* Quita el zoom/márgenes del video en móvil sin aplastar el canvas 3D */
       #arjs-video, video {
         width: 100vw !important;
         height: 100vh !important;
@@ -41,19 +40,20 @@
       <a-marker 
         preset="hiro" 
         smooth="true" 
-        smoothCount="10" 
-        smoothTolerance="0.01" 
-        smoothThreshold="5">
+        smoothCount="15" 
+        smoothTolerance="0.02" 
+        smoothThreshold="3">
         
         <!-- 
-          - rotation="90 180 0": Gira el asa hacia adelante/costado. Si queda hacia el otro lado, prueba 0, 90 o -90 en el segundo número.
-          - scale="0.12 0.12 0.12": Tamaño equilibrado.
+          - position="0 0.15 0": Centrada sobre el marcador para que no se salga hacia un borde.
+          - rotation="90 0 0": Perfil lateral limpio. Si el asa queda atrás, cambia 0 por 90 o -90.
+          - scale="0.11 0.11 0.11": Tamaño proporcionado y visible.
         -->
         <a-entity 
           gltf-model="url(TAZA.glb)" 
-          position="0 0.05 0" 
-          scale="0.12 0.12 0.12" 
-          rotation="90 180 0">
+          position="0 0.15 0" 
+          scale="0.11 0.11 0.11" 
+          rotation="90 0 0">
         </a-entity>
       </a-marker>
 
