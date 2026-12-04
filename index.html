@@ -13,20 +13,27 @@
       embedded 
       vr-mode-ui="enabled: false"
       renderer="antialias: true; alpha: true;"
-      arjs="sourceType: webcam; debugUIEnabled: false;">
+      arjs="sourceType: webcam; debugUIEnabled: false; detectionMode: mono_and_matrix; matrixCodeType: 3x3;">
       
       <a-light type="ambient" color="#ffffff" intensity="0.9"></a-light>
       <a-light type="directional" position="1 2 1" intensity="0.7"></a-light>
 
-      <a-marker preset="hiro">
+      <a-marker 
+        preset="hiro" 
+        smooth="true" 
+        smoothCount="10" 
+        smoothTolerance="0.01" 
+        smoothThreshold="5">
+        
         <!-- 
-          Ajusta el segundo número de rotation (0, 90, -90, 180) si el asa no queda a la derecha.
-          Ajusta scale (ej. 0.02 a 0.05) si la quieres más chica o más grande.
+          - scale="0.075 0.075 0.075": Taza más grande (si la quieres aún más grande, sube a 0.1 o 0.12).
+          - rotation="-90 0 0": Mantiene la vista lateral con el asa a la derecha.
+          - position="0 0.2 0": Centrada sobre el marcador.
         -->
         <a-entity 
           gltf-model="url(TAZA.glb)" 
-          position="0 0.25 0" 
-          scale="0.03 0.03 0.03" 
+          position="0 0.2 0" 
+          scale="0.075 0.075 0.075" 
           rotation="-90 0 0">
         </a-entity>
       </a-marker>
