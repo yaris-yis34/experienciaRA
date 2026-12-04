@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>RA - Taza 3D</title>
+    <title>Prueba RA</title>
     <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
-    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@master/aframe/build/aframe-ar.js"></script>
     <style>
       html, body {
         margin: 0 !important;
@@ -38,12 +38,8 @@
       <a-light type="directional" position="1 2 1" intensity="0.7"></a-light>
 
       <a-marker preset="hiro">
-        <a-entity 
-          gltf-model="url(./TAZA.glb)" 
-          position="0 0 0" 
-          scale="0.1 0.1 0.1" 
-          rotation="-90 0 0">
-        </a-entity>
+        <!-- Prueba primero si este cubo se queda fijo -->
+        <a-box position="0 0.25 0" scale="0.3 0.3 0.3" color="red"></a-box>
       </a-marker>
 
       <a-entity camera></a-entity>
