@@ -1,29 +1,41 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="initial-scale=1.0,user-scalable=no,maximum-scale=1,width=device-width">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="initial-scale=1.0, user-scalable=no, maximum-scale=1, width=device-width" />
     <title>RA - Taza 3D</title>
-    <!--Librerías de A-Frame y AR.js-->
-    <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
-    <script src="https://raw.githack.com/AR-js-org/AR.js/3.4.8/aframe/build/aframe-ar.js"></script>
+    <!-- A-Frame -->
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <!-- AR.js para A-Frame -->
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
   </head>
-  <body style="margin:0; overflow:hidden;">
-    <!--Escena de Realidad Aumentada-->
-    <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;">
+
+  <body style="margin: 0; overflow: hidden;">
+    <!-- 
+      1. debugUIEnabled: false quita los cuadros de depuración
+      2. sourceWidth y sourceHeight piden una resolución más alta a la cámara
+    -->
+    <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false; sourceWidth: 1280; sourceHeight: 720;">
       
-      <!--Marcador Hiro-->
+      <!-- Marcador Hiro -->
       <a-marker preset="hiro">
-        <!--TAZA-->
+        
+        <!-- 
+          AQUÍ ESTÁ TU TAZA CON LOS AJUSTES:
+          - position="0 0.5 -0.5": El -0.5 en Z la aleja un poco para que no se vea pegada a la cámara.
+          - scale="0.2 0.2 0.2": Reduce el tamaño para que quepa bien en el marcador.
+          - Si aún se ve muy grande, baja la escala a 0.1 o 0.15.
+        -->
         <a-entity 
           gltf-model="url(TAZA.glb)" 
-          position="0 0.5 -0.5"
+          position="0 0.5 -0.5" 
           scale="0.2 0.2 0.2" 
           rotation="0 0 0">
         </a-entity>
+        
       </a-marker>
-      
-      <!--Cámara-->
+
+      <!-- Cámara (necesaria para AR.js) -->
       <a-entity camera></a-entity>
       
     </a-scene>
