@@ -3,33 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>Prueba RA</title>
+    <title>RA - Taza 3D</title>
     <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@master/aframe/build/aframe-ar.js"></script>
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
     <style>
       html, body {
-        margin: 0 !important;
-        padding: 0 !important;
-        width: 100%;
-        height: 100%;
-        overflow: hidden !important;
-      }
-
-      #arjs-video, video {
-        width: 100vw !important;
-        height: 100vh !important;
-        margin-left: 0 !important;
-        margin-top: 0 !important;
-        left: 0 !important;
-        top: 0 !important;
-        object-fit: cover !important;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
       }
     </style>
   </head>
 
   <body>
     <a-scene 
-      embedded 
       vr-mode-ui="enabled: false"
       renderer="antialias: true; alpha: true;"
       arjs="sourceType: webcam; debugUIEnabled: false;">
@@ -38,24 +25,15 @@
       <a-light type="directional" position="1 2 1" intensity="0.7"></a-light>
 
       <a-marker preset="hiro">
-        <!-- Prueba primero si este cubo se queda fijo -->
-        <a-box position="0 0.25 0" scale="0.3 0.3 0.3" color="red"></a-box>
+        <a-entity 
+          gltf-model="url(./TAZA.glb)" 
+          position="0 0.1 0" 
+          scale="0.15 0.15 0.15" 
+          rotation="-90 0 0">
+        </a-entity>
       </a-marker>
 
       <a-entity camera></a-entity>
     </a-scene>
-
-    <script>
-      window.addEventListener('arjs-video-loaded', function () {
-        const video = document.querySelector('video');
-        if (video) {
-          video.style.width = '100vw';
-          video.style.height = '100vh';
-          video.style.marginLeft = '0px';
-          video.style.marginTop = '0px';
-          video.style.objectFit = 'cover';
-        }
-      });
-    </script>
   </body>
 </html>
