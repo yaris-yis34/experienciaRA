@@ -15,7 +15,6 @@
         overflow: hidden !important;
       }
 
-      /* Solo corregimos el video de fondo sin aplastar el canvas 3D */
       #arjs-video, video {
         width: 100vw !important;
         height: 100vh !important;
@@ -44,15 +43,20 @@
         smoothTolerance="0.01" 
         smoothThreshold="5">
         
+        <!-- 
+          - scale="0.09 0.09 0.09": Proporción equilibrada sobre el marcador.
+          - position="0 0 0": Centrada sobre el marcador sin subirse tanto.
+          - rotation="-90 25 0": Ligeramente girada para que se note mejor el asa.
+        -->
         <a-entity 
           gltf-model="url(TAZA.glb)" 
-          position="0 0.2 0" 
-          scale="0.14 0.14 0.14" 
-          rotation="-90 0 0">
+          position="0 0 0" 
+          scale="0.09 0.09 0.09" 
+          rotation="-90 25 0">
         </a-entity>
       </a-marker>
 
-      <a-entity camera="fov: 80;"></a-entity>
+      <a-entity camera></a-entity>
     </a-scene>
 
     <script>
