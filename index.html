@@ -26,13 +26,13 @@
 
       <a-marker preset="hiro">
         <!-- 
-          Mismo valor en los 3 ejes de scale (0.14 0.14 0.14) para respetar la proporción de Blender.
-          Si la quieres un poco más grande o chica, sube o baja los 3 números por igual (ej. 0.16 o 0.12).
+          - scale="0.25 0.15 0.25": Reduce la altura (segundo valor) y mantiene ancho/profundidad para evitar que se vea tan alta y angosta.
+          - position="0 -0.05 0": La baja un poco para que no suba tanto al acercarte.
         -->
         <a-entity 
           gltf-model="url(./TAZA.glb)" 
-          position="0 0.05 0" 
-          scale="0.14 0.14 0.14" 
+          position="0 -0.05 0" 
+          scale="0.25 0.15 0.25" 
           rotation="-90 0 0">
         </a-entity>
       </a-marker>
