@@ -9,34 +9,26 @@
   </head>
 
   <body style="margin: 0; overflow: hidden;">
-    <!-- Quitamos sourceWidth y sourceHeight para que use la resolución nativa sin zoom -->
     <a-scene 
       embedded 
       vr-mode-ui="enabled: false"
       renderer="antialias: true; alpha: true;"
       arjs="sourceType: webcam; debugUIEnabled: false;">
       
-      <!-- Iluminación para que no se vea plana -->
-      <a-light type="ambient" color="#ffffff" intensity="0.8"></a-light>
-      <a-light type="directional" position="1 2 1" intensity="0.6"></a-light>
+      <a-light type="ambient" color="#ffffff" intensity="0.9"></a-light>
+      <a-light type="directional" position="1 2 1" intensity="0.7"></a-light>
 
-      <!-- Marcador Hiro -->
       <a-marker preset="hiro">
-        
         <!-- 
-          AJUSTES DE LA TAZA:
-          - rotation="-90 0 0": Levanta la taza si estás apuntando a una pantalla vertical. 
-            (Si el marcador está acostado en una mesa, cambia el -90 por 0 y mueve el segundo número para girar el asa).
-          - scale="0.08 0.08 0.08": La hace más chica para que quepa completa y no se corte.
-          - position="0 0 0": La centra justo encima del marcador.
+          Ajusta el segundo número de rotation (0, 90, -90, 180) si el asa no queda a la derecha.
+          Ajusta scale (ej. 0.02 a 0.05) si la quieres más chica o más grande.
         -->
         <a-entity 
           gltf-model="url(TAZA.glb)" 
-          position="0 0 0" 
-          scale="0.08 0.08 0.08" 
-          rotation="-90 45 0">
+          position="0 0.25 0" 
+          scale="0.03 0.03 0.03" 
+          rotation="-90 0 0">
         </a-entity>
-        
       </a-marker>
 
       <a-entity camera></a-entity>
